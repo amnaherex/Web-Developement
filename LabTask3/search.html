@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Product Search</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/search.js" defer></script>
+</head>
+<body>
+    <main class="container narrow">
+
+        <a href="index.html" class="back-link">← All drills</a>
+
+        <p class="eyebrow">Drill 02</p>
+        <h1>Live Product Search</h1>
+
+        <p class="intro">
+            Search products by typing in the input field.
+        </p>
+
+        <section class="demo-panel">
+
+            <label for="search-input" class="field-label">
+                SEARCH PRODUCTS
+            </label>
+
+            <input
+                type="search"
+                id="search-input"
+                class="text-input"
+                placeholder="Search products..."
+            >
+
+            <p id="result-count" class="helper"></p>
+
+            <ul id="product-list" class="product-list"></ul>
+
+            <p id="empty-message" class="empty-message" hidden>
+                No matching products found.
+            </p>
+
+        </section>
+
+    </main>
+</body>
+</html>

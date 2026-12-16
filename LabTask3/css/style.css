@@ -1,0 +1,205 @@
+
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #202238;
+    background: #f5f4fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+.container {
+    width: min(900px, calc(100% - 40px));
+    margin: auto;
+    padding: 72px 0;
+}
+
+.narrow {
+    width: min(620px, calc(100% - 40px));
+}
+
+.eyebrow {
+    color: #7062b8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 48px);
+    margin-bottom: 16px;
+}
+
+.intro {
+    color: #66677a;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 34px;
+}
+
+.drill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.drill-card,
+.demo-panel {
+    background: white;
+    border: 1px solid #e8e6f0;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.drill-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 245px;
+    color: inherit;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.drill-card:hover {
+    transform: translateY(-4px);
+}
+
+.number {
+    color: #786ac1;
+    font-weight: bold;
+}
+
+.drill-card h2 {
+    font-size: 20px;
+    margin-top: 24px;
+}
+
+.drill-card p {
+    color: #717184;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.link-label {
+    color: #6556ad;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.back-link {
+    display: inline-block;
+    color: #6556ad;
+    text-decoration: none;
+    margin-bottom: 42px;
+}
+
+.field-label {
+    display: block;
+    color: #77768a;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+    margin-bottom: 12px;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.stepper button {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: #eeeafb;
+    color: #55469e;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.stepper button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#quantity {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.helper {
+    color: #89889a;
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+.text-input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dedce8;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+.text-input:focus {
+    border-color: #8172c9;
+}
+
+.product-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 18px;
+    display: grid;
+    gap: 8px;
+}
+
+.product-list li {
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #f7f6fb;
+    font-size: 14px;
+}
+
+.empty-message {
+    color: #a34c59;
+}
+
+.feedback {
+    font-size: 14px;
+    margin-top: 14px;
+    color: #858495;
+}
+
+.feedback.valid {
+    color: #16834b;
+}
+
+.feedback.invalid {
+    color: #c43d4c;
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        padding: 42px 0;
+    }
+
+    .drill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .drill-card {
+        min-height: 190px;
+    }
+
+}

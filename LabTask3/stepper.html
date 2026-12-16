@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantity Stepper</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/stepper.js" defer></script>
+</head>
+<body>
+    <main class="container narrow">
+
+        <a href="index.html" class="back-link">← All drills</a>
+
+        <p class="eyebrow">Drill 01</p>
+        <h1>Quantity Stepper</h1>
+
+        <p class="intro">
+            Increase or decrease the quantity.
+            Minimum quantity is 1.
+        </p>
+
+        <section class="demo-panel">
+
+            <p class="field-label">SELECT QUANTITY</p>
+
+            <div class="stepper">
+
+                <button id="decrease" type="button">−</button>
+
+                <output id="quantity">1</output>
+
+                <button id="increase" type="button">+</button>
+
+            </div>
+
+            <p id="stepper-message" class="helper">
+                Minimum quantity is 1.
+            </p>
+
+        </section>
+
+    </main>
+</body>
+</html>

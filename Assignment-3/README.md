@@ -3,6 +3,8 @@
 **Same reference site as Assignment 2:** AS Colour — Premium Blanks (https://www.ascolour.com).
 The pages are the Assignment 2 pages (same Tailwind design), now made to work with plain JavaScript — no framework.
 
+- Reference screenshots: [homepage](https://github.com/amnaherex/Web-Developement/blob/main/Assignment-2/screenshots/reference-home.png), [product page](https://github.com/amnaherex/Web-Developement/blob/main/Assignment-2/screenshots/reference-product.png)
+
 ## How to run
 
 The product data is loaded with `fetch('products.json')`. Browsers block `fetch` on `file://` pages, so open the site through a local web server rather than double-clicking `index.html`:

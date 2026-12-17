@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - AS Colour</title>
+    <link rel="stylesheet" href="css/output.css">
+    <script src="js/cart.js" defer></script>
+    <script src="js/cart-page.js" defer></script>
+</head>
+<body class="bg-white font-sans text-neutral-900">
+
+    <!-- ===== Header / Navbar (same as the other pages) ===== -->
+    <header class="bg-black text-white">
+        <div class="flex items-center justify-between gap-4 px-4 py-4 md:px-8">
+            <div class="flex items-center gap-8">
+                <a href="index.html"><img src="images/ascolour_001.svg" alt="AS Colour" class="h-5 md:h-6"></a>
+                <nav class="hidden gap-6 text-sm lg:flex">
+                    <a href="#" class="hover:text-gold">Men</a>
+                    <a href="#" class="hover:text-gold">Women</a>
+                    <a href="#" class="hover:text-gold">Kids</a>
+                    <a href="#" class="hover:text-gold">Headwear</a>
+                    <a href="#" class="hover:text-gold">About</a>
+                    <a href="#" class="hover:text-gold">Journal</a>
+                    <a href="#" class="text-gold">Outlet</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4 text-sm md:gap-6">
+                <a href="#" class="hidden md:inline">Search</a>
+                <a href="#" class="hidden md:inline">Sign In</a>
+                <a href="cart.html" aria-label="Cart" class="flex items-center gap-1">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+                    <span id="cart-count" class="text-xs" aria-live="polite">0</span>
+                </a>
+                <a href="#" class="hidden rounded-full bg-white px-4 py-2 text-black md:inline-block">Create Account</a>
+                <label for="menu-toggle" class="cursor-pointer lg:hidden" aria-label="Open menu">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </label>
+            </div>
+        </div>
+        <!-- CSS-only mobile menu: checkbox + Tailwind peer-checked -->
+        <input type="checkbox" id="menu-toggle" class="peer hidden">
+        <nav class="hidden flex-col gap-4 border-t border-neutral-800 px-4 py-4 text-sm peer-checked:flex lg:!hidden">
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">Kids</a>
+            <a href="#">Headwear</a>
+            <a href="#">About</a>
+            <a href="#">Journal</a>
+            <a href="#" class="text-gold">Outlet</a>
+            <a href="#">Search</a>
+            <a href="#">Sign In</a>
+        </nav>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-10 md:px-8">
+        <h1 class="mb-8 text-2xl font-bold md:text-3xl">Your Cart</h1>
+
+        <!-- shown when the cart is empty -->
+        <p id="cart-empty" class="hidden py-16 text-center text-sm">
+            Your cart is empty. <a href="index.html" class="font-bold underline">Continue shopping</a>
+        </p>
+
+        <!-- one <li> per cart item, built by js/cart-page.js -->
+        <ul id="cart-list" class="border-t border-neutral-200"></ul>
+
+        <!-- running total -->
+        <section id="cart-summary" class="ml-auto mt-8 hidden max-w-sm bg-soft p-6" aria-labelledby="summary-heading">
+            <h2 id="summary-heading" class="mb-4 text-sm font-bold uppercase tracking-widest">Order summary</h2>
+            <div class="mb-2 flex justify-between text-sm">
+                <span>Items</span>
+                <span id="summary-count">0 items</span>
+            </div>
+            <div class="mb-6 flex justify-between border-t border-neutral-300 pt-4 text-lg font-bold">
+                <span>Total</span>
+                <span id="summary-total">$0.00</span>
+            </div>
+            <a id="checkout-link" href="checkout.html" class="block bg-black py-3 text-center text-sm font-bold text-white hover:bg-neutral-700">Proceed to Checkout</a>
+            <div class="mt-4 flex justify-between text-xs">
+                <a href="index.html" class="underline">Continue shopping</a>
+                <button id="clear-cart" type="button" class="underline hover:text-neutral-500">Clear cart</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer (identical on every page) ===== -->
+    <footer class="bg-black px-4 pb-10 pt-16 text-white md:px-10">
+        <div class="mb-16 flex flex-wrap gap-y-10">
+            <div class="w-1/2 pr-4 lg:w-1/4">
+                <h4 class="mb-6 text-sm font-bold">Company</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-gold">About Us</a></li>
+                    <li><a href="#" class="hover:text-gold">Careers</a></li>
+                    <li><a href="#" class="hover:text-gold">Showroom Locations</a></li>
+                    <li><a href="#" class="hover:text-gold">Social Responsibility</a></li>
+                </ul>
+                <p class="mt-6 text-sm leading-relaxed">+1 (213) 213-5531<br>support@ascolour.com</p>
+            </div>
+            <div class="w-1/2 pr-4 lg:w-1/4">
+                <h4 class="mb-6 text-sm font-bold">Customer Service</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-gold">FAQs</a></li>
+                    <li><a href="#" class="hover:text-gold">Shipping</a></li>
+                    <li><a href="#" class="hover:text-gold">Returns</a></li>
+                    <li><a href="#" class="hover:text-gold">The Journal</a></li>
+                    <li><a href="#" class="hover:text-gold">Terms / Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-gold">Gift Vouchers</a></li>
+                </ul>
+            </div>
+            <div class="w-1/2 pr-4 lg:w-1/4">
+                <h4 class="mb-6 text-sm font-bold">Wholesale Resources</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-gold">Fabric Range</a></li>
+                    <li><a href="#" class="hover:text-gold">Colour Range</a></li>
+                    <li><a href="#" class="hover:text-gold">Downloads &amp; Assets</a></li>
+                    <li><a href="#" class="hover:text-gold">Printers &amp; Embroiderers</a></li>
+                    <li><a href="#" class="hover:text-gold">Invoices &amp; Payments (TermSync)</a></li>
+                </ul>
+            </div>
+            <div class="w-full lg:w-1/4">
+                <h4 class="mb-6 text-sm font-bold">Stay Connected</h4>
+                <p class="text-sm leading-relaxed">Be one of the first to receive new product launches, sale offers, collabs &amp; more.</p>
+                <form action="#" class="mt-5 flex overflow-hidden rounded-full border border-white">
+                    <input type="email" placeholder="Your email" aria-label="Email" class="min-w-0 flex-1 bg-transparent px-5 py-3 text-sm text-white outline-none placeholder:text-neutral-400">
+                    <button type="submit" class="px-5" aria-label="Subscribe">&rarr;</button>
+                </form>
+            </div>
+        </div>
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <img src="images/ascolour_040.svg" alt="AS Colour 20 Years" class="h-12 w-auto self-start md:h-14">
+            <div>
+                <p class="mb-3 text-sm">United States | USD$</p>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <img src="images/ascolour_041.svg" alt="Visa" class="h-5">
+                    <img src="images/ascolour_042.svg" alt="Mastercard" class="h-5">
+                    <img src="images/ascolour_043.svg" alt="Maestro" class="h-5">
+                    <img src="images/ascolour_044.svg" alt="American Express" class="h-5">
+                    <img src="images/ascolour_045.svg" alt="Discover" class="h-5">
+                    <img src="images/ascolour_046.svg" alt="Diners Club" class="h-5">
+                    <img src="images/ascolour_047.svg" alt="PayPal" class="h-5">
+                    <img src="images/ascolour_048.svg" alt="Apple Pay" class="h-5">
+                    <img src="images/ascolour_049.svg" alt="Google Pay" class="h-5">
+                    <img src="images/ascolour_050.svg" alt="Klarna" class="h-5">
+                    <img src="images/ascolour_051.svg" alt="Cash App" class="h-5">
+                    <img src="images/ascolour_052.svg" alt="JCB" class="h-5">
+                    <img src="images/ascolour_053.svg" alt="UnionPay" class="h-5">
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="flex justify-between bg-bronze px-4 py-3 text-xs text-black md:px-10">
+        <span>&copy; 2026 AS Colour. Premium Blanks</span>
+        <a href="#">Back to top &uarr;</a>
+    </div>
+
+</body>
+</html>

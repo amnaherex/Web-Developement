@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Secrets / config
+.env
+.env.*
+server/config/default.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

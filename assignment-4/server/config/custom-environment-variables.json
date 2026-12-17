@@ -1,0 +1,5 @@
+{
+    "port": "PORT",
+    "mongoURI": "MONGO_URI",
+    "sessionSecret": "SESSION_SECRET"
+  }

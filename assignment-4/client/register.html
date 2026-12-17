@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - AS Colour</title>
+  <link rel="stylesheet" href="css/output.css">
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="bg-white font-sans text-neutral-900">
+  <header class="bg-black px-4 py-4 md:px-8"><a href="index.html"><img src="images/ascolour_001.svg" alt="AS Colour" class="h-5"></a></header>
+  <main class="mx-auto max-w-lg px-4 py-10">
+    <h1 class="mb-8 text-2xl font-bold">Create Account</h1>
+    <!-- data-type tells auth.js which API to call -->
+    <form id="auth-form" data-type="register">
+      <input name="name" placeholder="Full name" aria-label="Full name" required class="mb-5 w-full border border-neutral-300 px-3 py-3 text-sm">
+<input name="email" type="email" placeholder="Email" aria-label="Email" required class="mb-5 w-full border border-neutral-300 px-3 py-3 text-sm">
+      <input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" minlength="8" required class="mb-5 w-full border border-neutral-300 px-3 py-3 text-sm">
+      <p id="auth-message" class="mb-5 text-xs text-red-700" role="alert"></p>
+      <button class="w-full bg-black py-3 text-sm font-bold text-white">Create Account</button>
+    </form>
+    <a href="login.html" class="mt-4 block text-xs underline">Already have an account? Sign in</a>
+  </main>
+</body>
+</html>

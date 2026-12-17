@@ -1,0 +1,125 @@
+[
+  {
+    "id": 1,
+    "name": "Wo's Organic Collegiate Tank",
+    "code": "4097",
+    "price": 28.0,
+    "image": "images/ascolour_030.jpg",
+    "category": "WOMENS / WOMENS TANKS & SINGLETS",
+    "isNew": true,
+    "description": "A slim-fit collegiate tank in heavyweight organic cotton rib with a touch of stretch. Wide self-fabric binding at the neck and straps gives it a clean, structured look that holds up to screen printing and embroidery.",
+    "colours": [
+      { "name": "White", "hex": "#ffffff" },
+      { "name": "Black", "hex": "#000000" }
+    ],
+    "sizes": ["XSM", "SML", "MED", "LRG", "XLG", "2XL"]
+  },
+  {
+    "id": 2,
+    "name": "Rugby Stripe",
+    "code": "5416",
+    "price": 55.0,
+    "image": "images/ascolour_031.webp",
+    "category": "MENS / MENS TEES",
+    "isNew": true,
+    "description": "A relaxed rugby-stripe tee in soft mid-weight cotton jersey with a ribbed crew neck. A classic look that works as a blank or with a simple chest print.",
+    "colours": [
+      { "name": "Navy", "hex": "#1f2a44" },
+      { "name": "Forest", "hex": "#2f4f3a" }
+    ],
+    "sizes": ["SML", "MED", "LRG", "XLG", "2XL"]
+  },
+  {
+    "id": 3,
+    "name": "Classic Minus Tee",
+    "code": "5079",
+    "price": 32.0,
+    "image": "images/ascolour_032.webp",
+    "category": "MENS / MENS TEES",
+    "isNew": false,
+    "description": "A clean, minimal everyday tee cut from smooth cotton jersey. Straight hem and a neat crew neck make it a dependable base for printing.",
+    "colours": [
+      { "name": "White", "hex": "#ffffff" },
+      { "name": "Black", "hex": "#000000" },
+      { "name": "Ecru", "hex": "#e7dfcf" }
+    ],
+    "sizes": ["SML", "MED", "LRG", "XLG", "2XL"]
+  },
+  {
+    "id": 4,
+    "name": "Frame Foam Two-Tone Trucker",
+    "code": "1163",
+    "price": 20.0,
+    "image": "images/ascolour_033.webp",
+    "category": "HEADWEAR / CAPS",
+    "isNew": false,
+    "description": "A structured five-panel trucker with a foam front and breathable mesh back. Adjustable snap closure gives a comfortable one-size fit.",
+    "colours": [
+      { "name": "Black / White", "hex": "#444444" },
+      { "name": "Navy / White", "hex": "#1f2a44" }
+    ],
+    "sizes": ["One Size"]
+  },
+  {
+    "id": 5,
+    "name": "Cuff Beanie",
+    "code": "1120",
+    "price": 18.0,
+    "image": "images/ascolour_012.jpg",
+    "category": "HEADWEAR / BEANIES",
+    "isNew": false,
+    "description": "A stretchy ribbed-knit beanie with a deep fold-over cuff. Warm, soft and easy to embroider.",
+    "colours": [
+      { "name": "Black", "hex": "#000000" },
+      { "name": "Grey", "hex": "#8a8a8a" },
+      { "name": "Mustard", "hex": "#c9a24a" }
+    ],
+    "sizes": ["One Size"]
+  },
+  {
+    "id": 6,
+    "name": "Wo's Half Zip Crew",
+    "code": "4125",
+    "price": 62.0,
+    "image": "images/ascolour_006.jpg",
+    "category": "WOMENS / WOMENS SWEATS",
+    "isNew": false,
+    "description": "A cosy brushed-back fleece crew with a half-length zip and a relaxed, slightly cropped shape.",
+    "colours": [
+      { "name": "Grey Marle", "hex": "#b9b9b9" },
+      { "name": "Black", "hex": "#000000" }
+    ],
+    "sizes": ["XSM", "SML", "MED", "LRG", "XLG"]
+  },
+  {
+    "id": 7,
+    "name": "Relax Hood",
+    "code": "5161",
+    "price": 58.0,
+    "image": "images/ascolour_004.jpg",
+    "category": "MENS / MENS SWEATS",
+    "isNew": false,
+    "description": "A relaxed-fit pullover hoodie in heavyweight brushed fleece, with a double-layer hood and kangaroo pocket.",
+    "colours": [
+      { "name": "Grey Marle", "hex": "#b9b9b9" },
+      { "name": "Black", "hex": "#000000" },
+      { "name": "Navy", "hex": "#1f2a44" }
+    ],
+    "sizes": ["SML", "MED", "LRG", "XLG", "2XL"]
+  },
+  {
+    "id": 8,
+    "name": "Service Jacket",
+    "code": "5527",
+    "price": 85.0,
+    "image": "images/ascolour_003.jpg",
+    "category": "MENS / MENS JACKETS",
+    "isNew": false,
+    "description": "A hard-wearing workwear-style jacket in cotton twill with a boxy fit, button front and two chest pockets.",
+    "colours": [
+      { "name": "Stone", "hex": "#b8ad98" },
+      { "name": "Black", "hex": "#000000" }
+    ],
+    "sizes": ["SML", "MED", "LRG", "XLG", "2XL"]
+  }
+]

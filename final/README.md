@@ -11,7 +11,7 @@
 4. `npm start`, then open http://localhost:3000
 
 ## Routes
-- `GET /` - home page
+- `GET /?q=&category=&sort=&page=` - home page with search, filter, sort and pagination
 - `GET /products/:id` - product page (404 if invalid or missing)
 - Any other URL - 404 page
 
@@ -30,6 +30,9 @@
 ## Files changed (Task 3)
 - Added: `views/404.ejs`, `views/500.ejs`
 - Edited: `routes/index.js`, `app.js`, `views/index.ejs`, `views/product.ejs`, `public/css/output.css`, `README.md`
+
+## Files changed (Task 4)
+- Edited: `routes/index.js`, `views/index.ejs`, `public/css/output.css`, `README.md`
 
 ## AI tools used
 - Claude

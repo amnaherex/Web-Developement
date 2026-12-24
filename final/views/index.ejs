@@ -66,15 +66,39 @@
 
     <!-- ===== Product Listing: 8 cards (Tailwind flex-wrap grid) =====
          Every card links to the same product page. -->
-    <section class="mt-8 bg-soft px-4 py-12 md:px-10">
+    <section id="products" class="mt-8 bg-soft px-4 py-12 md:px-10">
         <h2 class="mb-8 text-center text-2xl font-bold">Shop New Arrivals</h2>
-        <% if (products.length === 0) { %>
+
+        <form action="/#products" method="get" class="mb-6 flex flex-col gap-2 md:flex-row md:justify-center">
+            <input type="text" name="q" value="<%= q %>" placeholder="Search by name" aria-label="Search by name" class="border border-neutral-300 bg-white px-4 py-2 text-sm">
+            <select name="category" aria-label="Category" class="border border-neutral-300 bg-white px-4 py-2 text-sm">
+                <option value="">All categories</option>
+                <% categories.forEach((c) => { %>
+                <option value="<%= c %>" <%= c === category ? 'selected' : '' %>><%= c %></option>
+                <% }) %>
+            </select>
+            <select name="sort" aria-label="Sort" class="border border-neutral-300 bg-white px-4 py-2 text-sm">
+                <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+                <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+                <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+            </select>
+            <button type="submit" class="bg-black px-6 py-2 text-sm font-bold text-white hover:bg-neutral-700">Search</button>
+        </form>
+        <p class="mb-4 text-center text-sm">Showing <%= products.length %> of <%= total %> products</p>
+        <% if (collectionEmpty) { %>
             <p class="py-8 text-center text-sm">No products available</p>
+        <% } else if (total === 0) { %>
+            <p class="py-8 text-center text-sm">No products match your search</p>
         <% } else { %>
         <div class="-mx-2 flex flex-wrap">
             <% products.forEach((product) => { %>
             <div class="mb-4 w-1/2 px-2 md:w-1/3 lg:w-1/4">
                 <div class="relative flex h-full flex-col bg-white p-4 text-center">
+                    <% if (product.stock === 0) { %>
+                    <span class="absolute left-3 top-3 rounded-full bg-black px-3 py-1 text-[10px] text-white">Out of stock</span>
+                    <% } else if (product.stock < lowStock) { %>
+                    <span class="absolute left-3 top-3 rounded-full bg-bronze px-3 py-1 text-[10px] text-black">Low stock</span>
+                    <% } %>
                     <a href="/products/<%= product._id %>" class="flex flex-1 flex-col">
                         <img src="<%= product.image %>" alt="<%= product.name %>" class="mb-4 h-40 w-full object-contain md:h-60">
                         <h3 class="text-xs font-bold md:text-sm"><%= product.name %></h3>
@@ -85,6 +109,23 @@
             </div>
             <% }) %>
         </div>
+        <% } %>
+        <% if (total > 0) { %>
+        <nav aria-label="Pagination" class="mt-6 flex flex-wrap justify-center gap-2 text-sm">
+            <% if (page > 1) { %>
+            <a href="<%= pageLink(page - 1) %>" class="border border-neutral-300 bg-white px-4 py-2">Previous</a>
+            <% } else { %>
+            <span class="border border-neutral-300 px-4 py-2 text-neutral-400">Previous</span>
+            <% } %>
+            <% for (let n = 1; n <= totalPages; n++) { %>
+            <a href="<%= pageLink(n) %>" <%= n === page ? 'aria-current=page' : '' %> class="border px-4 py-2 <%= n === page ? 'border-black bg-black text-white' : 'border-neutral-300 bg-white' %>"><%= n %></a>
+            <% } %>
+            <% if (page < totalPages) { %>
+            <a href="<%= pageLink(page + 1) %>" class="border border-neutral-300 bg-white px-4 py-2">Next</a>
+            <% } else { %>
+            <span class="border border-neutral-300 px-4 py-2 text-neutral-400">Next</span>
+            <% } %>
+        </nav>
         <% } %>
     </section>
 

@@ -1,0 +1,7 @@
+<% if (locals.isAdmin) { %>
+<div class="flex justify-end bg-soft px-4 py-3 md:px-10">
+    <form action="/admin/logout" method="post">
+        <button type="submit" class="bg-black px-5 py-2 text-xs font-bold text-white hover:bg-neutral-700">Logout</button>
+    </form>
+</div>
+<% } %>

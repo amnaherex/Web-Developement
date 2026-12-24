@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+
+    <main class="bg-soft px-4 py-16">
+        <div class="mx-auto max-w-sm bg-white p-6">
+            <h1 class="mb-6 text-center text-2xl font-bold">Admin Login</h1>
+            <% if (error) { %>
+            <p role="alert" class="mb-4 border border-bronze px-4 py-3 text-center text-sm"><%= error %></p>
+            <% } %>
+            <form action="/admin/login" method="post" class="flex flex-col gap-3">
+                <label for="password" class="text-xs">Password</label>
+                <input id="password" type="password" name="password" required class="border border-neutral-300 px-4 py-3 text-sm">
+                <button type="submit" class="bg-black py-3 text-sm font-bold text-white hover:bg-neutral-700">Log in</button>
+            </form>
+        </div>
+    </main>
+
+<%- include('../partials/footer') %>

@@ -5,7 +5,7 @@
 - N = 17, P = 10, S = 5, L = 7
 
 ## Run
-1. Copy `.env.example` to `.env`
+1. Copy `.env.example` to `.env` and set `PORT`, `MONGO_URI`, `ADMIN_PASSWORD`, `SESSION_SECRET`
 2. `npm install`
 3. `npm run seed` (inserts 10 products)
 4. `npm start`, then open http://localhost:3000
@@ -13,6 +13,10 @@
 ## Routes
 - `GET /?q=&category=&sort=&page=` - home page with search, filter, sort and pagination
 - `GET /products/:id` - product page (404 if invalid or missing)
+- `GET /admin/login` - login form
+- `POST /admin/login` - check password
+- `POST /admin/logout` - destroy session
+- `GET /admin/products` - admin page (login required)
 - Any other URL - 404 page
 
 ## Files changed (Task 1)
@@ -33,6 +37,10 @@
 
 ## Files changed (Task 4)
 - Edited: `routes/index.js`, `views/index.ejs`, `public/css/output.css`, `README.md`
+
+## Files changed (Task 5)
+- Added: `routes/admin.js`, `middleware/requireAdmin.js`, `views/admin/login.ejs`, `views/admin/products.ejs`, `views/partials/admin-bar.ejs`
+- Edited: `app.js`, `.env.example`, `package.json`, `package-lock.json`, `public/css/output.css`, `README.md`
 
 ## AI tools used
 - Claude

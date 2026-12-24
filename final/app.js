@@ -1,8 +1,11 @@
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
+const session = require('express-session');
+const flash = require('connect-flash');
 const connectDB = require('./db');
 const indexRoutes = require('./routes/index');
+const adminRoutes = require('./routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,7 +17,20 @@ app.set('views', path.join(__dirname, 'views'));
 // CSS and images are served from public/
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Read form fields into req.body
+app.use(express.urlencoded({ extended: false }));
+
+// Sessions must come before flash, because flash messages are stored in the session
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { httpOnly: true, sameSite: 'lax' }
+}));
+app.use(flash());
+
 app.use('/', indexRoutes);
+app.use('/admin', adminRoutes);
 
 // Unknown URLs
 app.use((req, res) => {

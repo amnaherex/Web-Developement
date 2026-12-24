@@ -1,13 +1,13 @@
 # Lab Final - AS Colour (Express + EJS)
 
-- Name: YOUR NAME
+- Name: Amna Amjad
 - Roll number: FA24-BCS-017
 - N = 17, P = 10, S = 5, L = 7
 
 ## Run
 1. Copy `.env.example` to `.env`
 2. `npm install`
-3. `npm run seed` (seeding is added in Task 2)
+3. `npm run seed` (inserts 10 products)
 4. `npm start`, then open http://localhost:3000
 
 ## Routes
@@ -21,6 +21,10 @@
 - `css/`, `images/` -> `public/`
 - Edited: `package.json`, `package-lock.json`, `tailwind.config.js`, `README.md`
 - Removed: Assignment 2 report PDF
+
+## Files changed (Task 2)
+- Added: `db.js`, `models/Product.js`
+- Edited: `app.js`, `seed.js`, `.env.example`, `README.md`
 
 ## AI tools used
 - Claude

@@ -16,7 +16,12 @@
 - `GET /admin/login` - login form
 - `POST /admin/login` - check password
 - `POST /admin/logout` - destroy session
-- `GET /admin/products` - admin page (login required)
+- `GET /admin/products` - product table (login required)
+- `GET /admin/products/new` - add form
+- `POST /admin/products` - create product
+- `GET /admin/products/:id/edit` - edit form
+- `POST /admin/products/:id` - update product
+- `POST /admin/products/:id/delete` - delete product
 - Any other URL - 404 page
 
 ## Files changed (Task 1)
@@ -41,6 +46,10 @@
 ## Files changed (Task 5)
 - Added: `routes/admin.js`, `middleware/requireAdmin.js`, `views/admin/login.ejs`, `views/admin/products.ejs`, `views/partials/admin-bar.ejs`
 - Edited: `app.js`, `.env.example`, `package.json`, `package-lock.json`, `public/css/output.css`, `README.md`
+
+## Files changed (Task 6)
+- Added: `views/admin/form.ejs`
+- Edited: `routes/admin.js`, `views/admin/products.ejs`, `public/css/output.css`, `README.md`
 
 ## AI tools used
 - Claude

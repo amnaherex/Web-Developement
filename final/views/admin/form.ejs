@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<%- include('../partials/admin-bar') %>
+
+    <main class="bg-soft px-4 py-10">
+        <div class="mx-auto max-w-lg bg-white p-6">
+            <h1 class="mb-6 text-2xl font-bold"><%= heading %></h1>
+            <% if (errors.length) { %>
+            <ul role="alert" class="mb-4 border border-bronze px-4 py-3 text-sm">
+                <% errors.forEach((e) => { %><li><%= e %></li><% }) %>
+            </ul>
+            <% } %>
+            <form action="<%= action %>" method="post" class="flex flex-col gap-3">
+                <label for="name" class="text-xs">Name</label>
+                <input id="name" type="text" name="name" value="<%= values.name %>" class="border border-neutral-300 bg-white px-4 py-3 text-sm">
+                <label for="price" class="text-xs">Price</label>
+                <input id="price" type="text" name="price" value="<%= values.price %>" class="border border-neutral-300 bg-white px-4 py-3 text-sm">
+                <label for="category" class="text-xs">Category</label>
+                <select id="category" name="category" class="border border-neutral-300 bg-white px-4 py-3 text-sm">
+                    <option value="">Choose a category</option>
+                    <% categories.forEach((c) => { %>
+                    <option value="<%= c %>" <%= values.category === c ? 'selected' : '' %>><%= c %></option>
+                    <% }) %>
+                </select>
+                <label for="image" class="text-xs">Image path (e.g. /images/ascolour_030.jpg)</label>
+                <input id="image" type="text" name="image" value="<%= values.image %>" class="border border-neutral-300 bg-white px-4 py-3 text-sm">
+                <label for="description" class="text-xs">Description</label>
+                <textarea id="description" name="description" rows="4" class="border border-neutral-300 bg-white px-4 py-3 text-sm"><%= values.description %></textarea>
+                <label for="stock" class="text-xs">Stock</label>
+                <input id="stock" type="text" name="stock" value="<%= values.stock %>" class="border border-neutral-300 bg-white px-4 py-3 text-sm">
+                <button type="submit" class="bg-black py-3 text-sm font-bold text-white hover:bg-neutral-700">Save</button>
+                <a href="/admin/products" class="text-center text-sm underline">Cancel</a>
+            </form>
+        </div>
+    </main>
+
+<%- include('../partials/footer') %>

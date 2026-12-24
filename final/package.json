@@ -1,5 +1,19 @@
 {
   "devDependencies": {
     "tailwindcss": "^3.4.19"
+  },
+  "name": "final",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js",
+    "build:css": "tailwindcss -i src/input.css -o public/css/output.css --minify"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
   }
 }

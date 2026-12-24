@@ -5,29 +5,26 @@
 
         <!-- Gallery -->
         <div class="w-full bg-white lg:w-1/2">
-            <img src="/images/ascolour_030.jpg" alt="Wo's Organic Collegiate Tank - White" class="h-[360px] w-full object-contain md:h-[540px] lg:h-[760px]">
+            <img src="<%= product.image %>" alt="<%= product.name %>" class="h-[360px] w-full object-contain md:h-[540px] lg:h-[760px]">
         </div>
 
         <!-- Details -->
         <div class="w-full px-4 py-8 md:px-8 lg:sticky lg:top-0 lg:w-1/2 lg:py-10 lg:pl-4 lg:pr-10">
-            <p class="mb-2 text-[10px] text-neutral-400">HOME / WOMENS / WOMENS TANKS &amp; SINGLETS</p>
-            <h1 class="text-2xl font-bold md:text-3xl">Wo's Organic Collegiate Tank</h1>
-            <p class="mb-6 text-2xl md:text-3xl">4097</p>
-            <p class="mb-4 text-xl">$28.00</p>
+            <p class="mb-2 text-[10px] uppercase text-neutral-400">Home / <%= product.category %></p>
+            <h1 class="text-2xl font-bold md:text-3xl"><%= product.name %></h1>
+            <p class="mb-4 text-xl">$<%= product.price.toFixed(2) %></p>
+            <p class="mb-2 text-xs">Category: <%= product.category %></p>
+            <p class="mb-4 text-sm font-bold"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
 
-            <p class="mb-6 max-w-xl text-sm leading-relaxed text-neutral-700">
-                A slim-fit collegiate tank in heavyweight organic cotton rib with a touch of stretch.
-                Wide self-fabric binding at the neck and straps gives it a clean, structured look that
-                holds up to screen printing and embroidery.
-            </p>
+            <p class="mb-6 max-w-xl text-sm leading-relaxed text-neutral-700"><%= product.description %></p>
 
             <!-- Bulk discounts -->
             <div class="mb-6 max-w-[220px] text-xs">
                 <p class="mb-2 font-bold">See Bulk Discounts</p>
                 <div class="mb-1 flex text-neutral-500"><span class="flex-1">Qty</span><span class="flex-1">Price/Unit ($)</span></div>
-                <div class="mb-1 flex"><span class="flex-1">1–9</span><span class="flex-1">28.00</span></div>
-                <div class="mb-1 flex"><span class="flex-1">10–49</span><span class="flex-1">21.00</span></div>
-                <div class="flex"><span class="flex-1">50+</span><span class="flex-1">18.20</span></div>
+                <div class="mb-1 flex"><span class="flex-1">1–9</span><span class="flex-1"><%= product.price.toFixed(2) %></span></div>
+                <div class="mb-1 flex"><span class="flex-1">10–49</span><span class="flex-1"><%= (product.price * 0.75).toFixed(2) %></span></div>
+                <div class="flex"><span class="flex-1">50+</span><span class="flex-1"><%= (product.price * 0.65).toFixed(2) %></span></div>
             </div>
 
             <!-- Colour (CSS-only, Tailwind peer-checked) -->
@@ -75,9 +72,7 @@
             <details class="group border-t border-neutral-200 text-sm" open>
                 <summary class="flex cursor-pointer list-none justify-between py-4 after:content-['+'] group-open:after:content-['−']">Details</summary>
                 <div class="pb-5 text-xs leading-relaxed">
-                    <div class="mb-3 flex gap-5"><span class="w-28 shrink-0">Fit</span><p>Slim</p></div>
-                    <div class="mb-3 flex gap-5"><span class="w-28 shrink-0">Fabric</span><p>Heavy weight, 9.7oz, 95% organic cotton rib, 5% spandex</p></div>
-                    <div class="mb-3 flex gap-5"><span class="w-28 shrink-0">Construction</span><p>Self-fabric wide binding at neck and shoulder straps, 2x2 rib, double needle hem, mid length, preshrunk to minimize shrinkage. Tear-out AS Colour label.</p></div>
+                    <div class="mb-3 flex gap-5"><span class="w-28 shrink-0">Category</span><p><%= product.category %></p></div>
                     <div class="flex gap-5"><span class="w-28 shrink-0">Embellishment</span><p>Suited for screen printing and embroidery</p></div>
                 </div>
             </details>
@@ -119,26 +114,13 @@
     <section class="px-4 py-12 md:px-5">
         <h2 class="mb-5 text-xl font-bold">Customers Also Bought</h2>
         <div class="-mx-2 flex flex-wrap">
-            <a href="/products/1" class="mb-6 w-1/2 px-2 text-center lg:w-1/4">
-                <img src="/images/ascolour_032.webp" alt="Classic Minus Tee" class="mb-3 h-44 w-full bg-neutral-100 object-contain md:h-80">
-                <h3 class="text-sm font-bold">Classic Minus Tee | 5079</h3>
-                <p class="text-xs text-neutral-500">$32.00</p>
+            <% related.forEach((item) => { %>
+            <a href="/products/<%= item._id %>" class="mb-6 w-1/2 px-2 text-center lg:w-1/4">
+                <img src="<%= item.image %>" alt="<%= item.name %>" class="mb-3 h-44 w-full bg-neutral-100 object-contain md:h-80">
+                <h3 class="text-sm font-bold"><%= item.name %></h3>
+                <p class="text-xs text-neutral-500">$<%= item.price.toFixed(2) %></p>
             </a>
-            <a href="/products/1" class="mb-6 w-1/2 px-2 text-center lg:w-1/4">
-                <img src="/images/ascolour_031.webp" alt="Rugby Stripe" class="mb-3 h-44 w-full bg-neutral-100 object-contain md:h-80">
-                <h3 class="text-sm font-bold">Rugby Stripe | 5416</h3>
-                <p class="text-xs text-neutral-500">$55.00</p>
-            </a>
-            <a href="/products/1" class="mb-6 w-1/2 px-2 text-center lg:w-1/4">
-                <img src="/images/ascolour_033.webp" alt="Frame Foam Two-Tone Trucker" class="mb-3 h-44 w-full bg-neutral-100 object-contain md:h-80">
-                <h3 class="text-sm font-bold">Frame Foam Two-Tone Trucker | 1163</h3>
-                <p class="text-xs text-neutral-500">$20.00</p>
-            </a>
-            <a href="/products/1" class="mb-6 w-1/2 px-2 text-center lg:w-1/4">
-                <img src="/images/ascolour_012.jpg" alt="Cuff Beanie" class="mb-3 h-44 w-full bg-neutral-100 object-cover md:h-80">
-                <h3 class="text-sm font-bold">Cuff Beanie | 1120</h3>
-                <p class="text-xs text-neutral-500">$18.00</p>
-            </a>
+            <% }) %>
         </div>
     </section>
 

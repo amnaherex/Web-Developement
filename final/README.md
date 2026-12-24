@@ -12,7 +12,8 @@
 
 ## Routes
 - `GET /` - home page
-- `GET /products/:id` - product page
+- `GET /products/:id` - product page (404 if invalid or missing)
+- Any other URL - 404 page
 
 ## Files changed (Task 1)
 - Added: `app.js`, `routes/index.js`, `seed.js`, `.env.example`, `.gitignore`
@@ -25,6 +26,10 @@
 ## Files changed (Task 2)
 - Added: `db.js`, `models/Product.js`
 - Edited: `app.js`, `seed.js`, `.env.example`, `README.md`
+
+## Files changed (Task 3)
+- Added: `views/404.ejs`, `views/500.ejs`
+- Edited: `routes/index.js`, `app.js`, `views/index.ejs`, `views/product.ejs`, `public/css/output.css`, `README.md`
 
 ## AI tools used
 - Claude

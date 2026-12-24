@@ -16,6 +16,17 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRoutes);
 
+// Unknown URLs
+app.use((req, res) => {
+    res.status(404).render('404', { title: 'Page not found', message: 'Page not found' });
+});
+
+// Error handler (four parameters), registered last
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).render('500', { title: 'Server error', message: 'Something went wrong' });
+});
+
 // Start listening only after the database is connected
 connectDB().then(() => {
     app.listen(PORT, () => {
